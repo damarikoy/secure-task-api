@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Task Management</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand"><span class="dot"></span> TASK MANAGEMENT</div>
+
+      <nav class="nav">
+        <button class="pill" id="navHome">🏠 Home</button>
+        <button class="pill" id="navLogin">🔑 Login</button>
+        <button class="pill primary" id="navRegister">👤 Register</button>
+        <button class="pill" id="navTasks">📝 My Tasks</button>
+        <button class="pill" id="navLogout" style="display:none;">🚪 Logout</button>
+      </nav>
+    </header>
+
+    <div class="searchRow">
+      <input id="searchId" class="input" placeholder="Search task by ID (Enter)..." />
+      <div class="note" id="me">Not logged in</div>
+    </div>
+
+    <!-- AUTH VIEW -->
+    <section class="card" id="authView">
+      <h2 class="h2" id="authTitle">🔑 Login</h2>
+      <p class="small" id="authHint">Войди, чтобы управлять задачами.</p>
+
+      <form id="authForm">
+        <input id="username" class="input" placeholder="Username" required />
+        <div class="sp"></div>
+        <input id="password" type="password" class="input" placeholder="Password" required />
+        <div class="sp2"></div>
+        <button class="btn gradient" type="submit" id="authSubmit">Login</button>
+      </form>
+
+      <div class="row">
+        <button class="btn" id="switchAuth">Нет аккаунта? Register</button>
+      </div>
+
+      <div id="toast" class="toast" style="display:none"></div>
+    </section>
+
+    <!-- TASKS VIEW -->
+    <section class="grid" id="tasksView" style="display:none;">
+      <div class="card">
+        <h2 class="h2">✍️ Create Task</h2>
+        <p class="small">POST /tasks (с токеном) → появится в MongoDB</p>
+
+        <form id="createForm">
+          <input id="title" class="input" placeholder="Title" required />
+          <div class="sp"></div>
+          <textarea id="description" class="input" rows="5" placeholder="Description"></textarea>
+          <div class="sp2"></div>
+          <button class="btn gradient" type="submit">🚀 Publish</button>
+        </form>
+
+        <div class="row" style="margin-top:12px;">
+          <button class="btn" id="refreshBtn">🔄 Refresh</button>
+        </div>
+
+        <div id="toast2" class="toast" style="display:none"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="h2">🧾 Latest Tasks</h2>
+        <p class="small">Edit/Toggle/Delete работают через PATCH/DELETE</p>
+        <hr class="sep" />
+        <div class="list" id="taskList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
